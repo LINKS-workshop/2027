@@ -1,14 +1,39 @@
 {
-  "enabled": false,
+  "enabled": true,
+  "intro": [
+    "The workshop consists of two consecutive in-person working sessions with a break. Instead of a series of talks, the sessions center on interdisciplinary mapping, design-and-evaluation clinics, rotating critique, and collaborative agenda setting. Short participant contributions will seed discussion, but most of the time is dedicated to structured small-group activities and synthesis. We expect approximately 25&ndash;35 participants.",
+    "The schedules below assume 90-minute sessions and will be adjusted to the session length assigned by CHI."
+  ],
   "sessions": [
-    { "time": "9:00 AM",  "title": "Opening Remarks",        "type": "plenary" },
-    { "time": "9:15 AM",  "title": "Invited Talk 1",         "type": "talk",    "speaker": "TBD" },
-    { "time": "10:15 AM", "title": "Invited Talk 2",         "type": "talk",    "speaker": "TBD" },
-    { "time": "11:15 AM", "title": "Paper Presentations",    "type": "papers" },
-    { "time": "12:00 PM", "title": "Lunch Break",            "type": "break" },
-    { "time": "1:30 PM",  "title": "Poster Session",         "type": "posters" },
-    { "time": "3:00 PM",  "title": "Coffee Break",           "type": "break" },
-    { "time": "3:30 PM",  "title": "Panel Discussion",       "type": "panel" },
-    { "time": "5:00 PM",  "title": "Closing Remarks",        "type": "plenary" }
-  ]
+    {
+      "title": "Session 1: Mapping LLM-Mediated Information Environments",
+      "summary": "Participants will work in interdisciplinary groups to map LLM-mediated information environments and identify recurring patterns in how people use, trust, and rely on LLMs, along with key challenges.",
+      "activities": [
+        { "time": "10 min", "activity": "Welcome, goals, participation norms, and rapid introductions." },
+        { "time": "20 min", "activity": "Lightning perspectives: selected participants each surface one tension, method, or empirical finding that should shape the workshop." },
+        { "time": "35 min", "activity": "Information-environment mapping in interdisciplinary groups. Each group maps a concrete LLM-mediated user journey, identifying actors, interface choices, sources, uncertainty, points of influence, and possible benefits or harms." },
+        { "time": "25 min", "activity": "Cross-group comparison and synthesis: identify recurring patterns, disagreements, blind spots, and needs." }
+      ]
+    },
+    {
+      "title": "Session 2: From Problems to Design and Research Agendas",
+      "summary": "Session 2 will turn the challenges identified in Session 1 into concrete research problems, methods, and interventions. By the end of the session, each group will have formulated a researchable problem, identified appropriate methods and outcome measures, and proposed design or governance interventions.",
+      "activities": [
+        { "time": "10 min", "activity": "Recap of the shared map and formation of working groups around recurring challenges." },
+        { "time": "35 min", "activity": "Design-and-evaluation clinic: each group converts one challenge into a researchable problem, identifies appropriate methods and outcome measures, and proposes design or governance interventions." },
+        { "time": "25 min", "activity": "Rotating critique: participants visit another group to stress-test assumptions, surface disciplinary disagreements, and identify missing stakeholders." },
+        { "time": "15 min", "activity": "Research-agenda synthesis: groups formulate concrete open questions, methodological recommendations, and opportunities for collaboration." },
+        { "time": "5 min", "activity": "Closing commitments and post-workshop next steps." }
+      ]
+    }
+  ],
+  "outcomes": {
+    "intro": "The intended workshop outputs are:",
+    "items": [
+      "A public synthesis of open research questions.",
+      "A cross-disciplinary methods matrix linking research questions to complementary methods and outcome measures.",
+      "A lightweight set of human-centered design and evaluation principles for LLM-mediated information systems."
+    ],
+    "followup": "After the workshop, organizers will invite participants to refine these materials into a public report or perspective article, and this website will be maintained as a resource hub for the community."
+  }
 }

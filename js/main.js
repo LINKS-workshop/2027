@@ -85,24 +85,48 @@ async function loadProgram() {
       container.innerHTML = '<p class="tba-notice">The workshop program will be announced soon.</p>';
       return;
     }
-    container.innerHTML = `<table>
-      <thead><tr><th>Time</th><th>Session</th></tr></thead>
-      <tbody>${data.sessions.map(s => {
-        const badge = `<span class="prog-type">${s.type}</span>`;
-        const speakerHtml = s.speaker ? ` <span class="prog-speaker">— ${s.speaker}</span>` : '';
-        return `<tr>
-          <td class="prog-time">${s.time}</td>
-          <td>${s.title}${speakerHtml}${badge}</td>
-        </tr>`;
-      }).join('')}
-      </tbody>
-    </table>`;
+    const introHtml = (data.intro || []).map(p => `<p>${p}</p>`).join('');
+    const sessionsHtml = data.sessions.map(s => `
+      <h3 class="subsection-heading">${s.title}</h3>
+      <div class="prose"><p>${s.summary}</p></div>
+      <table class="prog-table">
+        <thead><tr><th>Time</th><th>Activity</th></tr></thead>
+        <tbody>${s.activities.map(a => `
+          <tr>
+            <td class="prog-time">${a.time}</td>
+            <td>${a.activity}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`).join('');
+    const outcomesHtml = (data.outcomes && data.outcomes.items && data.outcomes.items.length)
+      ? `<h3 class="subsection-heading">Expected Outcomes</h3>
+         <div class="prose">
+           <p>${data.outcomes.intro}</p>
+           <ul class="plain-list">${data.outcomes.items.map(o => `<li>${o}</li>`).join('')}</ul>
+           ${data.outcomes.followup ? `<p>${data.outcomes.followup}</p>` : ''}
+         </div>`
+      : '';
+    container.innerHTML = `<div class="prose">${introHtml}</div>${sessionsHtml}${outcomesHtml}`;
   } catch {
     container.innerHTML = '<p class="data-error">Could not load program.</p>';
   }
 }
 
-Promise.all([loadOrganizers(), loadDates(), loadProgram()]).catch(console.error);
+// The submission form URL lives in data/submission.json. While "url" is empty
+// a placeholder notice is shown; paste the form URL there to show the button.
+async function loadSubmissionLink() {
+  const container = document.getElementById('submission-link');
+  try {
+    const { url } = await fetchJSON('data/submission.json');
+    container.innerHTML = (url && url.trim())
+      ? `<a href="${url.trim()}" class="submit-btn" ${EXT_LINK}>Open the submission form <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`
+      : '<p class="tba-notice">The submission link will be added here soon.</p>';
+  } catch {
+    container.innerHTML = '<p class="data-error">Could not load the submission link.</p>';
+  }
+}
+
+Promise.all([loadOrganizers(), loadDates(), loadProgram(), loadSubmissionLink()]).catch(console.error);
 
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks  = document.getElementById('nav-links');
