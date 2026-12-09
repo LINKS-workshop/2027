@@ -1,8 +1,9 @@
 {
-  "enabled": false,
+  "enabled": true,
+  "note": "More details are coming soon.",
   "dates": [
-    { "event": "Submission deadline", "date": "TBD" },
-    { "event": "Notification of acceptance", "date": "TBD" },
-    { "event": "Workshop date", "date": "TBD" }
+    { "event": "Submission deadline", "date": "Thursday, February 11, 2027 (AoE)" },
+    { "event": "Notification of acceptance", "date": "To be announced" },
+    { "event": "Workshop", "date": "One day during CHI 2027 (May 10&ndash;14, 2027), to be set by CHI" }
   ]
 }

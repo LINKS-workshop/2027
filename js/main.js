@@ -63,7 +63,8 @@ async function loadDates() {
       container.innerHTML = '<p class="tba-notice">CHI 2027 runs May 10&ndash;14, 2027. The workshop day and submission dates will be announced soon.</p>';
       return;
     }
-    container.innerHTML = `<table>
+    const noteHtml = data.note ? `<div class="prose dates-note"><p>${data.note}</p></div>` : '';
+    container.innerHTML = `${noteHtml}<table>
       <thead><tr><th>Event</th><th>Date</th></tr></thead>
       <tbody>${data.dates.map(d => `
         <tr>

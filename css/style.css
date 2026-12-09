@@ -246,14 +246,15 @@ tbody tr:last-child td { border-bottom: none; }
 .tentative-tag {
   display: inline-block;
   font-family: var(--font-sans, 'Inter', sans-serif);
-  font-size: 0.7rem;
-  font-weight: 500;
+  font-size: 0.72rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  padding: 0.15rem 0.5rem;
+  padding: 0.2rem 0.55rem;
   border-radius: 3px;
-  background: #eef1f4;
-  color: #667;
+  /* A darker shade of --color-accent-gold, so white text passes WCAG AA (4.7:1). */
+  background: #a8640a;
+  color: #fff;
   margin-left: 0.6rem;
   vertical-align: middle;
 }
@@ -271,6 +272,9 @@ tbody tr:last-child td { border-bottom: none; }
 
 /* SUBMISSION LINK */
 .submission-link { margin-top: 1.5rem; }
+
+/* DATES */
+.dates-note { margin-bottom: 1.25rem; }
 
 .submit-btn {
   display: inline-flex;
@@ -395,12 +399,9 @@ footer {
   color: #bbb;
 }
 
-@media (max-width: 768px) {
-  .page-col { width: 90%; }
-  .hero-acronym { font-size: 3.5rem; }
-  .hero-subtitle { font-size: 1.1rem; }
-  .hero-venue-sep { display: none; }
-  .hero-venue-place { display: block; }
+/* The nav collapses to the menu button before the rest of the mobile layout
+   kicks in: the six nav links need about 870px to fit on one row. */
+@media (max-width: 900px) {
   .nav-toggle { display: block; }
   .nav-links {
     display: none;
@@ -415,6 +416,14 @@ footer {
     padding: 0.45rem 0;
     font-size: 0.9rem;
   }
+}
+
+@media (max-width: 768px) {
+  .page-col { width: 90%; }
+  .hero-acronym { font-size: 3.5rem; }
+  .hero-subtitle { font-size: 1.1rem; }
+  .hero-venue-sep { display: none; }
+  .hero-venue-place { display: block; }
   .org-card { flex-direction: column; text-align: center; }
   .org-card-info { align-items: center; }
   .org-card-right { align-items: center; margin-left: 0; }
